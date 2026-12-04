@@ -545,9 +545,9 @@ def inject_spheres_into_urdf_xml(original_urdf_path: Optional[Path], urdf_obj: y
         if link_elem is None:
             continue
 
-        for sphere_id in sphere_ids:
+        for local_idx, sphere_id in enumerate(sphere_ids):
             sphere = store.by_id[sphere_id]
-            coll = ET.SubElement(link_elem, "collision", {"name": f"sphere_{sphere.id}"})
+            coll = ET.SubElement(link_elem, "collision", {"name": f"{link_name}_sphere_{local_idx}"})
             origin = ET.SubElement(
                 coll, "origin", {"xyz": f"{sphere.local_xyz[0]} {sphere.local_xyz[1]} {sphere.local_xyz[2]}", "rpy": "0 0 0"}
             )

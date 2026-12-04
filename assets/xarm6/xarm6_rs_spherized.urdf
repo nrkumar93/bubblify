@@ -67,43 +67,43 @@
       <origin rpy="0 0 0" xyz="0 0 0" />
       <material name="White" />
     </visual>
-    <collision name="sphere_0">
+    <collision name="link2_sphere_0">
       <origin xyz="-4.701977403289151e-38 -5.551115123125783e-17 0.09944487759114022" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_1">
+    <collision name="link2_sphere_1">
       <origin xyz="-4.701977403289151e-38 -0.07550421312443517 0.09304470301792049" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_2">
+    <collision name="link2_sphere_2">
       <origin xyz="-4.701977403289151e-38 -0.11850816608631959 0.07306754884645945" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_3">
+    <collision name="link2_sphere_3">
       <origin xyz="-4.701977403289151e-38 -0.11604270290450441 0.007600030583721086" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_4">
+    <collision name="link2_sphere_4">
       <origin xyz="-4.701977403289151e-38 -0.17372958291135454 4.235164736271502e-22" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_5">
+    <collision name="link2_sphere_5">
       <origin xyz="-2.350988701644576e-38 -0.24053902890410883 0.0" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.062070600459784936" />
       </geometry>
     </collision>
-    <collision name="sphere_6">
+    <collision name="link2_sphere_6">
       <origin xyz="0.04124505690569938 -0.2910698918401873 0.005721333352744616" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.08745461331105653" />
@@ -131,13 +131,13 @@
       <origin rpy="0 0 0" xyz="0 0 0" />
       <material name="White" />
     </visual>
-    <collision name="sphere_7">
+    <collision name="link3_sphere_0">
       <origin xyz="-2.220446049250313e-16 1.6653345369377348e-16 0.08295825253674126" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.05" />
       </geometry>
     </collision>
-    <collision name="sphere_8">
+    <collision name="link3_sphere_1">
       <origin xyz="0.02957583837068145 0.04132257996208277 0.07504894647686265" rpy="0 0 0" />
       <geometry>
         <sphere radius="0.06240589416193893" />

@@ -94,14 +94,14 @@ def test_urdf_export_improvements():
 
             # Verify new sphere collisions are added
             sphere_count = urdf_xml.count("<sphere")
-            collision_count = urdf_xml.count('<collision name="sphere_')
+            collision_count = urdf_xml.count("_sphere_")
 
             print(f"  ✅ Sphere elements added: {sphere_count} (expected: {len(app.sphere_store.by_id)})")
             print(f"  ✅ Sphere collisions added: {collision_count} (expected: {len(app.sphere_store.by_id)})")
 
             # Verify proper formatting
             has_proper_indentation = "\n  <link" in urdf_xml
-            has_collision_structure = '<collision name="sphere_' in urdf_xml and "<origin xyz=" in urdf_xml
+            has_collision_structure = "_sphere_" in urdf_xml and "<origin xyz=" in urdf_xml
 
             print(f"  ✅ Proper indentation: {has_proper_indentation}")
             print(f"  ✅ Complete collision structure: {has_collision_structure}")
@@ -114,7 +114,7 @@ def test_urdf_export_improvements():
             # Find first collision element
             collision_start = None
             for i, line in enumerate(lines):
-                if 'collision name="sphere_' in line:
+                if "_sphere_" in line and "<collision name=" in line:
                     collision_start = i
                     break
 

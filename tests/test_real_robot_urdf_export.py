@@ -37,7 +37,7 @@ def test_real_robot_urdf_export():
         # Verify XML structure
         has_xml_declaration = urdf_xml.startswith('<?xml version="1.0" encoding="utf-8"?>')
         sphere_count = urdf_xml.count("<sphere")
-        collision_count = urdf_xml.count('<collision name="sphere_')
+        collision_count = urdf_xml.count("_sphere_")
 
         # Check for old collision elements by looking at collision geometry
         old_mesh_collisions = 0
@@ -54,7 +54,7 @@ def test_real_robot_urdf_export():
                 if geom is not None:
                     if geom.find("mesh") is not None:
                         old_mesh_collisions += 1
-                    elif collision.get("name", "").startswith("sphere_"):
+                    elif geom.find("sphere") is not None:
                         # This is our sphere collision - don't count as old
                         pass
                     else:
@@ -71,7 +71,7 @@ def test_real_robot_urdf_export():
         print("🔍 Sample sphere collision structure:")
         lines = urdf_xml.split("\n")
         for i, line in enumerate(lines):
-            if 'collision name="sphere_' in line:
+            if "_sphere_" in line and "<collision name=" in line:
                 print(f"Found sphere collision at line {i + 1}:")
                 for j in range(i, min(i + 7, len(lines))):
                     print(f"  {lines[j]}")
