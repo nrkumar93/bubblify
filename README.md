@@ -14,6 +14,30 @@ Bubblify is an interactive tool for creating spherical approximations of robot g
 
 Spherized meshes can significantly reduce the computational load of collision detection, have better support across simulators, and maintain accurate approximations of the source robot model while fixing mesh defects.
 
+## What's New in This Fork
+
+This fork is based on [`bheijden/bubblify`](https://github.com/bheijden/bubblify) at commit [`35b44a1`](https://github.com/bheijden/bubblify/commit/35b44a1690c6933a485510cece6df6a6001f0b8b). The following capabilities were added in this fork and are not part of that source revision:
+
+| Area | Improvement in this fork |
+|---|---|
+| Robot visibility | A **Robot Opacity** control changes the textured robot into a progressively lighter edge-only view, making spheres inside links easier to see without translucent-mesh depth artifacts. Setting it to zero hides the robot. |
+| Placement feedback | A sphere is displayed in red when its radius extends beyond the associated link mesh. This is a best-effort visual warning based on available collision geometry, or visual geometry when collision geometry is unavailable. |
+| Sphere sizing | The radius control now supports spheres up to `1.0` model units for larger links and robots. |
+| Session recovery | Sphere edits are written atomically to `.bubblify_autosave.yml` beside the input URDF. Bubblify saves shortly after edits, every 30 seconds, and during a clean shutdown. |
+| Editor stability | Transform-control and radius-gizmo cleanup tolerates already-removed Viser nodes instead of terminating the editing session. |
+| URDF export | Generated collision elements use predictable, link-scoped names such as `arm_link_sphere_0`, with numbering restarted for each link. |
+| Packaging | PyYAML is declared as a runtime dependency, matching the YAML import and export functionality. |
+
+Autosave recovery is explicit rather than automatic. Restart Bubblify with the recovery file:
+
+```bash
+bubblify \
+  --urdf_path path/to/robot.urdf \
+  --spherization_yml path/to/.bubblify_autosave.yml
+```
+
+The red protrusion indicator is editing guidance, not a complete collision-validation guarantee. If a link mesh cannot be evaluated, Bubblify leaves the sphere's configured color unchanged.
+
 ## Installation
 <p align="left">
 <a href="https://pypi.org/project/viser/">
